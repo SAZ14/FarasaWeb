@@ -20,7 +20,7 @@
       links.forEach(function (a) { a.classList.toggle('is-active', a.getAttribute('href') === '#' + e.target.id); });
     });
   }, { rootMargin: '-45% 0px -50% 0px' });
-  ['watch', 'copper', 'where', 'method', 'next', 'contact'].forEach(function (id) { var el = document.getElementById(id); if (el) spy.observe(el); });
+  ['mission', 'platform', 'elements', 'partners', 'contact'].forEach(function (id) { var el = document.getElementById(id); if (el) spy.observe(el); });
 
   var toggle = $('.nav-toggle'), menu = $('#mobile-menu');
   toggle.addEventListener('click', function () {
@@ -164,58 +164,56 @@
     })(t0);
   }
 
-  /* ---------- copper: layer stepper ---------- */
-  var layersEl = $('#layers');
-  if (layersEl) {
-    var imgs = $$('.layer', layersEl), tabs = $$('.layer-tabs button', layersEl), cap = $('[data-cap]', layersEl);
-    var caps = [
-      'What the satellite sees: Reko Diq, Chagai, in natural colour.',
-      'Clay minerals light up blue. Hot fluids around copper systems turn feldspar into clay.',
-      'Iron oxides light up orange. Weathered sulphides leave a rusty cap on the surface.',
-      'Where both signals overlap on the right rocks, the score climbs. Reko Diq ranks first of 32 zones.'
-    ];
-    var cur = 0, timer = null, auto = !reduce, inView = false, DUR = 4500;
-    function show(i, user) {
-      cur = i;
-      imgs.forEach(function (im, j) { im.classList.toggle('is-on', j === i); });
-      tabs.forEach(function (b, j) {
-        b.classList.toggle('is-on', j === i); b.setAttribute('aria-selected', j === i);
-        if (j === i) { b.style.animation = 'none'; void b.offsetWidth; b.style.animation = ''; }
+  /* ---------- mission: words light up as you read ---------- */
+  var mt = $('[data-words]');
+  if (mt) {
+    mt.innerHTML = mt.textContent.trim().split(/\s+/).map(function (w) { return '<span class="w">' + w + '</span>'; }).join(' ');
+    var words = $$('.w', mt);
+    function lightWords() {
+      var b = mt.getBoundingClientRect();
+      var p = (innerHeight * 0.85 - b.top) / (b.height + innerHeight * 0.35);
+      var n = Math.round(Math.max(0, Math.min(1, p)) * words.length);
+      words.forEach(function (w, i) { w.classList.toggle('on', i < n); });
+    }
+    addEventListener('scroll', lightWords, { passive: true }); lightWords();
+  }
+
+  /* ---------- platform: compare slider ---------- */
+  var cmp = $('#compare'), range = $('#compare-range');
+  if (cmp) {
+    var dragging = false, userMoved = false;
+    function setSplit(v) { v = Math.max(0, Math.min(100, v)); cmp.style.setProperty('--split', v + '%'); range.value = Math.round(v); }
+    function fromEvent(e) { var b = cmp.getBoundingClientRect(); return ((e.clientX - b.left) / b.width) * 100; }
+    cmp.addEventListener('pointerdown', function (e) {
+      if (e.target.closest('.target')) return;
+      dragging = true; userMoved = true; cmp.setPointerCapture(e.pointerId); setSplit(fromEvent(e));
+    });
+    cmp.addEventListener('pointermove', function (e) { if (dragging) setSplit(fromEvent(e)); });
+    cmp.addEventListener('pointerup', function () { dragging = false; });
+    cmp.addEventListener('pointercancel', function () { dragging = false; });
+    range.style.pointerEvents = 'none';
+    range.addEventListener('input', function () { userMoved = true; setSplit(+range.value); });
+    cmp.tabIndex = -1;
+    // a one-time sweep when it first scrolls into view, so people see it's live
+    if (!reduce) {
+      var sweep = new IntersectionObserver(function (es) {
+        if (!es[0].isIntersecting) return; sweep.disconnect();
+        var s = performance.now();
+        (function f(t) {
+          if (userMoved) return;
+          var p = Math.min(1, (t - s) / 2400);
+          setSplit(50 + Math.sin(p * Math.PI * 2) * 32 * (1 - p * 0.3));
+          if (p < 1) requestAnimationFrame(f); else setSplit(46);
+        })(s);
+      }, { threshold: 0.6 });
+      sweep.observe(cmp);
+    }
+    $$('.target', cmp).forEach(function (t) {
+      t.addEventListener('click', function () {
+        var left = parseFloat(t.style.left); userMoved = true;
+        var from = parseFloat(getComputedStyle(cmp).getPropertyValue('--split')), to = Math.max(0, left - 14), s = performance.now();
+        (function f(n) { var p = Math.min(1, (n - s) / 500), e = 1 - Math.pow(1 - p, 3); setSplit(from + (to - from) * e); if (p < 1) requestAnimationFrame(f); })(s);
       });
-      cap.textContent = caps[i];
-      layersEl.classList.remove('sweep'); void layersEl.offsetWidth; layersEl.classList.add('sweep');
-      if (user) { auto = false; layersEl.classList.add('paused'); clearTimeout(timer); }
-      else schedule();
-    }
-    function schedule() {
-      clearTimeout(timer);
-      if (auto && inView) timer = setTimeout(function () { show((cur + 1) % imgs.length); }, DUR);
-    }
-    layersEl.style.setProperty('--dur', DUR / 1000 + 's');
-    if (!auto) layersEl.classList.add('paused');
-    tabs.forEach(function (b, i) { b.addEventListener('click', function () { show(i, true); }); });
-    new IntersectionObserver(function (es) {
-      inView = es[0].isIntersecting;
-      if (inView) schedule(); else clearTimeout(timer);
-    }, { threshold: 0.45 }).observe(layersEl);
-  }
-
-  /* ---------- where ---------- */
-  var cards = $$('.wc'), pins = $$('.pk-pin');
-  cards.forEach(function (c) {
-    c.addEventListener('click', function () {
-      cards.forEach(function (x) { x.classList.toggle('is-on', x === c); });
-      pins.forEach(function (p) { p.classList.toggle('is-on', p.dataset.pin === c.dataset.site); });
-    });
-  });
-
-  /* ---------- clocks ---------- */
-  var clocks = $$('[data-tz]');
-  function tick() {
-    var d = new Date();
-    clocks.forEach(function (el) {
-      try { el.textContent = d.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit', timeZone: el.dataset.tz }); } catch (e) {}
     });
   }
-  tick(); setInterval(tick, 20000);
 })();
