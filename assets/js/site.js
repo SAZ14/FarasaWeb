@@ -216,4 +216,14 @@
       });
     });
   }
+
+  /* ---------- clocks ---------- */
+  var clocks = $$('[data-tz]');
+  function tick() {
+    var d = new Date();
+    clocks.forEach(function (el) {
+      try { el.textContent = d.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit', timeZone: el.dataset.tz }); } catch (e) {}
+    });
+  }
+  tick(); setInterval(tick, 20000);
 })();
