@@ -47,7 +47,7 @@
       if (reduce) { el.textContent = to.toFixed(dec); return; }
       var t0 = performance.now(), dur = 1600;
       (function f(t) {
-        var p = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - p, 3);
+        var p = Math.max(0, Math.min(1, (t - t0) / dur)), e = 1 - Math.pow(1 - p, 3);
         el.textContent = (to * e).toFixed(dec);
         if (p < 1) requestAnimationFrame(f);
       })(t0);
