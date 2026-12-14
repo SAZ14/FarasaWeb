@@ -375,3 +375,8 @@ h2{font-size:clamp(34px,4.8vw,66px);line-height:1.02;letter-spacing:-.032em;font
 .sent .btn{margin-top:28px}
 @media (max-width:900px){.cpage-grid{grid-template-columns:1fr}.cpage-intro{position:static}.sent{grid-column:1}}
 @media (max-width:560px){.row2{grid-template-columns:1fr}}
+
+/* Form closed until delivery key is set */
+.cform.is-closed fieldset{opacity:.5}
+.cform.is-closed .btn[disabled]{opacity:.6;cursor:not-allowed}
+.cform-soon{display:inline-block;margin:0 0 1.4rem;padding:.45rem .8rem;border:1px solid rgba(214,170,90,.5);border-radius:999px;color:#d6aa5a;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase}

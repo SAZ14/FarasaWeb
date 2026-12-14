@@ -13,6 +13,21 @@
   }
   if (/[?&]sent=1/.test(location.search)) showSent();
 
+  // Until the form has its delivery key, keep it visibly closed so nothing is lost.
+  if (!form.dataset.key) {
+    form.classList.add('is-closed');
+    Array.prototype.forEach.call(form.querySelectorAll('fieldset'), function (fs) { fs.disabled = true; });
+    btn.disabled = true;
+    btn.textContent = 'Opens shortly';
+    note.textContent = 'Enquiries open shortly. Please check back soon.';
+    var soon = document.createElement('p');
+    soon.className = 'cform-soon mono';
+    soon.textContent = 'Enquiries open shortly';
+    form.insertBefore(soon, form.firstChild);
+    form.addEventListener('submit', function (e) { e.preventDefault(); });
+    return;
+  }
+
   function say(msg, bad) {
     note.textContent = msg;
     note.classList.toggle('bad', !!bad);
@@ -31,7 +46,6 @@
     if (form.querySelector('[name="botcheck"]').checked) return;
 
     var key = form.dataset.key;
-    if (!key) { say('The form is not connected yet. It will send once it goes live.', true); return; }
 
     var data = { access_key: key };
     var needs = [];
