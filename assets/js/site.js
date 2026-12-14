@@ -111,7 +111,7 @@
 
   var hero = $('.hero'), sig = $('.hero-signal'), ret = $('.reticle'), ll = $('[data-latlon]'), hint = $('.hint-text');
   if (hero && sig) {
-    var W = 0, H = 0, s = 1, ox = 0, oy = 0, R = 160;
+    var W = 0, H = 0, s = 1, ox = 0, oy = 0, R = 160, tags = $$('.geo-tag', hero);
     function layout() {
       var b = hero.getBoundingClientRect(); W = b.width; H = b.height;
       s = Math.max(W / IW, H / IH); ox = (W - IW * s) / 2; oy = (H - IH * s) / 2;
@@ -120,7 +120,7 @@
       $$('.geo-tag', hero).forEach(function (t) {
         var p = t.dataset.px.split(','), x = ox + (+p[0]) * s, y = oy + (+p[1]) * s;
         t.style.left = x + 'px'; t.style.top = y + 'px';
-        t.classList.toggle('on', x > 20 && x < W - 120 && y > 80 && y < H - 40);
+        t._x = x; t._y = y;
       });
     }
     layout(); addEventListener('resize', layout);
@@ -153,6 +153,10 @@
       var px = cx * W, py = cy * H;
       sig.style.setProperty('--x', px + 'px'); sig.style.setProperty('--y', py + 'px'); sig.style.setProperty('--r', r + 'px');
       ret.style.transform = 'translate(' + px + 'px,' + py + 'px)';
+      tags.forEach(function (tg) {
+        var d = Math.hypot(tg._x - px, tg._y - py);
+        tg.classList.toggle('on', d < r * 1.25 && tg._x < W - 120);
+      });
       var c = (px - ox) / s, rr = (py - oy) / s;
       if (ll && c >= 0 && rr >= 0 && c <= IW && rr <= IH) {
         ll.textContent = poly(rr, c, FLAT).toFixed(4) + '° N · ' + poly(rr, c, FLON).toFixed(4) + '° E';
