@@ -47,7 +47,12 @@
       <p class="lede reveal">A few details on who you are and what you need. We read every note and reply ourselves.</p>
     </div>
 
-    <form class="cform reveal" id="cform" action="https://api.web3forms.com/submit" method="POST" data-key="" novalidate>
+    <form class="cform reveal is-closed" id="cform" action="https://api.web3forms.com/submit" method="POST" data-key="" novalidate>
+      <div class="cform-closed" aria-live="polite">
+        <p class="cform-soon mono">Enquiries open shortly</p>
+        <p class="cform-closed-title">The form opens here soon.</p>
+        <p class="cform-closed-text">We're finishing the last piece. Check back in a little while.</p>
+      </div>
       <input type="hidden" name="subject" value="New enquiry from farasa.xyz">
       <input type="hidden" name="from_name" value="Farasa Minerals website">
       <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">

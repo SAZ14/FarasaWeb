@@ -13,20 +13,12 @@
   }
   if (/[?&]sent=1/.test(location.search)) showSent();
 
-  // Until the form has its delivery key, keep it visibly closed so nothing is lost.
+  // Until the form has its delivery key, it stays closed (set in the HTML) so nothing is lost.
   if (!form.dataset.key) {
-    form.classList.add('is-closed');
-    Array.prototype.forEach.call(form.querySelectorAll('fieldset'), function (fs) { fs.disabled = true; });
-    btn.disabled = true;
-    btn.textContent = 'Opens shortly';
-    note.textContent = 'Enquiries open shortly. Please check back soon.';
-    var soon = document.createElement('p');
-    soon.className = 'cform-soon mono';
-    soon.textContent = 'Enquiries open shortly';
-    form.insertBefore(soon, form.firstChild);
     form.addEventListener('submit', function (e) { e.preventDefault(); });
     return;
   }
+  form.classList.remove('is-closed');
 
   function say(msg, bad) {
     note.textContent = msg;
