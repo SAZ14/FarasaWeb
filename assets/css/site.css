@@ -333,3 +333,45 @@ h2{font-size:clamp(34px,4.8vw,66px);line-height:1.02;letter-spacing:-.032em;font
 .contact-actions{display:flex;flex-wrap:wrap;align-items:center;gap:18px 26px;margin-top:40px}
 .contact-actions .contact-line{margin-top:0;color:var(--mute);text-transform:none;letter-spacing:.04em;font-size:13px;border-bottom:1px solid var(--line-2);padding-bottom:2px;transition:color .25s,border-color .25s}
 .contact-actions .contact-line:hover{color:var(--gold);border-color:var(--gold)}
+
+/* ---------- contact page ---------- */
+.page-contact .nav{background:rgba(10,13,12,.82);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.cpage{position:relative;padding:clamp(130px,14vw,180px) 0 clamp(80px,10vw,130px);overflow:hidden;isolation:isolate;min-height:100vh}
+.cpage-bg{position:absolute;inset:0 0 auto 0;height:70vh;z-index:-1;background:url(../img/hero-sm.webp) center 30%/cover;opacity:.22;-webkit-mask-image:linear-gradient(180deg,#000 10%,transparent);mask-image:linear-gradient(180deg,#000 10%,transparent)}
+.cpage-grid{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.3fr);gap:clamp(36px,6vw,96px);align-items:start}
+.cpage-intro{position:sticky;top:120px}
+.cpage-title{font-size:clamp(44px,6vw,92px);line-height:.98;letter-spacing:-.04em;font-weight:600;font-stretch:86%;text-wrap:balance}
+.cform{background:rgba(16,21,19,.72);backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:22px;padding:clamp(22px,3.4vw,40px)}
+.cform fieldset{border:0;margin:0 0 30px;padding:0;display:grid;gap:16px}
+.cform legend{color:var(--gold);font-size:11px;margin-bottom:16px;padding:0}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.f{display:flex;flex-direction:column;gap:8px}
+.f>span{font-size:13px;color:var(--mute)}
+.f i{font-style:normal;color:var(--gold)}
+.f input,.f select,.f textarea{width:100%;font:inherit;font-size:16px;color:var(--bone);background:rgba(255,255,255,.035);border:1px solid var(--line-2);border-radius:12px;padding:13px 14px;transition:border-color .2s,background-color .2s,box-shadow .2s;-webkit-appearance:none;appearance:none}
+.f select{background-image:linear-gradient(45deg,transparent 50%,var(--mute) 50%),linear-gradient(135deg,var(--mute) 50%,transparent 50%);background-position:calc(100% - 20px) 55%,calc(100% - 15px) 55%;background-size:5px 5px;background-repeat:no-repeat;padding-right:40px}
+.f select option{background:#111614;color:var(--bone)}
+.f textarea{resize:vertical;min-height:130px}
+.f input::placeholder,.f textarea::placeholder{color:var(--mute-2)}
+.f input:focus,.f select:focus,.f textarea:focus{outline:none;border-color:var(--gold);background:rgba(227,185,95,.05);box-shadow:0 0 0 4px rgba(227,185,95,.12)}
+.f.err input,.f.err textarea,.f.err select{border-color:var(--score);box-shadow:0 0 0 4px rgba(226,54,91,.12)}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chip{position:relative;cursor:pointer}
+.chip input{position:absolute;opacity:0;pointer-events:none}
+.chip span{display:inline-flex;align-items:center;gap:8px;padding:9px 14px;border-radius:999px;border:1px solid var(--line-2);font-size:14px;color:var(--mute);transition:all .2s}
+.chip span::before{content:"";width:7px;height:7px;border-radius:50%;border:1px solid currentColor;transition:all .2s}
+.chip:hover span{border-color:var(--bone);color:var(--bone)}
+.chip input:checked+span{border-color:var(--gold);color:var(--gold);background:rgba(227,185,95,.08)}
+.chip input:checked+span::before{background:var(--gold);border-color:var(--gold)}
+.chip input:focus-visible+span{box-shadow:0 0 0 3px rgba(227,185,95,.3)}
+.cform-foot{display:flex;align-items:center;flex-wrap:wrap;gap:14px 20px;padding-top:6px}
+.cform-foot .btn{border:0;cursor:pointer}
+.cform-foot .btn.busy{opacity:.6;pointer-events:none}
+.cform-note{font-size:14px;color:var(--mute)}
+.cform-note.bad{color:#FF8FA6}
+.hp{position:absolute!important;left:-9999px!important;width:1px;height:1px;opacity:0}
+.sent{grid-column:2;padding:clamp(28px,4vw,48px);border:1px solid rgba(227,185,95,.4);border-radius:22px;background:linear-gradient(160deg,rgba(227,185,95,.1),rgba(227,185,95,.02))}
+.sent h2{font-size:clamp(32px,4vw,56px)}
+.sent .btn{margin-top:28px}
+@media (max-width:900px){.cpage-grid{grid-template-columns:1fr}.cpage-intro{position:static}.sent{grid-column:1}}
+@media (max-width:560px){.row2{grid-template-columns:1fr}}
